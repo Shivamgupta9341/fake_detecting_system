@@ -1,12 +1,12 @@
 import streamlit as st
 import time
-
+import os
 
 
 st.title("Fake Email Detecting System")
 
 
-st.image("fake_email/images/img1.jpeg")
+st.image(os.path.join(os.path.dirname(__file__), "images", "img1.jpeg"))
 
 st.header("Introduction")
 st.write("Detects fake and phishing emails to protect users from fraud.")
