@@ -6,7 +6,7 @@ import time
 st.title("Fake Email Detecting System")
 
 
-st.image("images/img1.jpeg")
+st.image("fake_email/images/img1.jpeg")
 
 st.header("Introduction")
 st.write("Detects fake and phishing emails to protect users from fraud.")
