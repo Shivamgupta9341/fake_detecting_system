@@ -23,5 +23,6 @@ if st.button(":red[Login]"):
     else:
 
         st.error("Invalid Login !!!")
-#if st.button(":red[register]"):
+if st.button(":red[register]"):
+    st.switch_page("pages/register.py")
     
