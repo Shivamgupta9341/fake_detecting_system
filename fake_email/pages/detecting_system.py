@@ -12,6 +12,13 @@ from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import MultinomialNB
 
 
+if not st.session_state.get("name"):
+    st.warning("Please Login First")
+    st.switch_page("pages/login.py")
+
+name = st.session_state["name"]
+safe_name = html.escape(name)
+
 # ---------------------------------------------------------
 # 1. SAMPLE DATASET (25 Fake/Spam + 25 Safe/Real Emails)
 # ---------------------------------------------------------
