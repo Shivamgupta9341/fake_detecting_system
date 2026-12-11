@@ -113,10 +113,10 @@ if c4.button("📤 Logout"):
 # 7. DASHBOARD INFO & SECURITY TIPS (Easy to Explain)
 # ---------------------------------------------------------
 st.subheader("Account Overview")
-m1, m2, m3 = st.columns(3)
+m1, m2 = st.columns(2)
 m1.metric("Logged-in User", name if name else "Guest")
 m2.metric("Account Status", "Active")
-m3.metric("Detector Engine", "TF-IDF + NB")
+#m3.metric("Detector Engine", "TF-IDF + NB")
 
 st.subheader("How to Use Your Dashboard")
 st.write("Welcome to your personal security dashboard. From here, you can:")
