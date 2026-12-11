@@ -8,10 +8,10 @@ my=mydb["user_info"]
 
 
 st.header("Login into Fake Email Detecting System")
-name=st.text_input("UserName")
-password=st.text_input("Password", type="password")
+name=st.text_input("UserName :red[*]")
+password=st.text_input("Password :red[*]", type="password")
 
-if st.button(":red[SignIn]"):
+if st.button(":red[Login]"):
     str=my.find({"name":name,"password":password})
     d=0
     for data in str:
@@ -23,3 +23,5 @@ if st.button(":red[SignIn]"):
     else:
 
         st.error("Invalid Login !!!")
+#if st.button(":red[register]"):
+    
