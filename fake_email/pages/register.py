@@ -9,13 +9,14 @@ my=mydb["user_info"]
 
 
 st.header("Register")
-name=st.text_input("UserName")
-password=st.text_input("Password", type="password")
-con_password=st.text_input("Confirm Password", type="password")
-g=st.radio("Gender",['M','F'])
-email=st.text_input("Email")
+st.caption(":red[*] All fields are required")
+name=st.text_input("UserName :red[*]")
+password=st.text_input("Password :red[*]", type="password")
+con_password=st.text_input("Confirm Password :red[*]", type="password")
+g=st.radio("Gender :red[*]",['M','F'], index=None)
+email=st.text_input("Email :red[*]")
 dob=st.date_input(
-    "DOB",
+    "DOB :red[*]",
     min_value=date(1950, 1, 1),
     max_value=date.today()
 )
