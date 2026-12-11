@@ -1,5 +1,7 @@
+import html
 import streamlit as st
 import pymongo
+from pymongo.errors import PyMongoError
 
 
 # ---------------------------------------------------------
@@ -35,13 +37,12 @@ my = mydb["user_info"]
 # ---------------------------------------------------------
 # 3. SESSION CHECK
 # ---------------------------------------------------------
-if "name" not in st.session_state:
-    st.session_state["name"] = ""
-    if st.session_state.get("login") != True:
-        st.warning("Please Login First")
-        st.switch_page("pages/login.py")
+if not st.session_state.get("name"):
+    st.warning("Please Login First")
+    st.switch_page("pages/login.py")
 
 name = st.session_state["name"]
+safe_name = html.escape(name)
 
 
 # ---------------------------------------------------------
@@ -56,7 +57,7 @@ st.markdown(f"""
     box-shadow: 0px 8px 24px rgba(14, 165, 233, 0.35);
     margin-bottom: 1.2rem;
 ">
-    <h1 style="margin: 0 0 6px 0;">👋 Welcome, {name}</h1>
+    <h1 style="margin: 0 0 6px 0;">👋 Welcome, {safe_name}</h1>
     <h4 style="margin: 0 0 8px 0; font-weight: 500;">Fake Email Detection System — User Dashboard</h4>
     <p style="margin: 0; opacity: 0.95;">Stay safe from phishing, scam, and fake emails.</p>
 </div>
@@ -68,13 +69,19 @@ st.markdown(f"""
 # ---------------------------------------------------------
 @st.dialog("User Profile")
 def profile_popup():
-    res = my.find({"name": name})
-    for data in res:
-        st.success(f"🧑 Name : {data['name']}")
-        st.success(f"🔒 Password : {data['password']}")
-        st.success(f"⚧ Gender : {data['gender']}")
-        st.success(f"📧 Email : {data['Email']}")
-        st.success(f"🎂 Dob : {data['dob']}")
+    try:
+        res = list(my.find({"name": name}))
+        if not res:
+            st.warning("User profile not found.")
+            return
+        for data in res:
+            st.success(f"🧑 Name : {data.get('name', '')}")
+            st.success(f"🔒 Password : {data.get('password', '')}")
+            st.success(f"⚧ Gender : {data.get('gender', '')}")
+            st.success(f"📧 Email : {data.get('Email', '')}")
+            st.success(f"🎂 Dob : {data.get('dob', '')}")
+    except PyMongoError:
+        st.error("Database connection failed. Please make sure MongoDB is running.")
 
 
 @st.dialog("Change Password")
@@ -83,11 +90,17 @@ def password_popup():
     t2 = st.text_input("New Password", type="password")
 
     if st.button("Update Password"):
-        result = my.update_one({"name": name, "password": t1}, {"$set": {"password": t2}})
-        if result.modified_count > 0:
-            st.success("Password Changed Successfully!")
-        else:
-            st.error("Old Password Incorrect!")
+        if not t1 or not t2:
+            st.warning("Please enter both Old Password and New Password.")
+            return
+        try:
+            result = my.update_one({"name": name, "password": t1}, {"$set": {"password": t2}})
+            if result.modified_count > 0:
+                st.success("Password Changed Successfully!")
+            else:
+                st.error("Old Password Incorrect!")
+        except PyMongoError:
+            st.error("Database connection failed. Please make sure MongoDB is running.")
 
 
 # ---------------------------------------------------------
@@ -113,10 +126,10 @@ if c4.button("📤 Logout"):
 # 7. DASHBOARD INFO & SECURITY TIPS (Easy to Explain)
 # ---------------------------------------------------------
 st.subheader("Account Overview")
-m1, m2 = st.columns(2)
+m1, m2, m3 = st.columns(3)
 m1.metric("Logged-in User", name if name else "Guest")
 m2.metric("Account Status", "Active")
-#m3.metric("Detector Engine", "TF-IDF + NB")
+m3.metric("Detector Engine", "TF-IDF + NB")
 
 st.subheader("How to Use Your Dashboard")
 st.write("Welcome to your personal security dashboard. From here, you can:")
