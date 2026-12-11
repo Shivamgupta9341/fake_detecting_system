@@ -189,9 +189,8 @@ def render_results(result: dict) -> None:
     with st.container(border=True):
         st.subheader("Suspicious Words Found", anchor=False)
         if result["suspicious_words"]:
-            with st.container(horizontal=True):
-                for word in result["suspicious_words"]:
-                    st.badge(word, color="red")
+            badges = " ".join(f":red-badge[{word}]" for word in result["suspicious_words"])
+            st.markdown(badges)
         else:
             st.caption("No suspicious words detected.")
 
@@ -199,9 +198,7 @@ def render_results(result: dict) -> None:
     with st.container(border=True):
         st.subheader("Links Detected in Email", anchor=False)
         if result["links"]:
-            with st.container(horizontal=True):
-                for link in result["links"]:
-                    st.badge(link, color="blue")
+            st.markdown("\n".join(f"- `{link}`" for link in result["links"]))
             st.caption("Warning: Do not click unknown URLs.")
         else:
             st.caption("No external links found.")
@@ -226,7 +223,7 @@ def main() -> None:
         placeholder="Paste the full email text here...",
     )
 
-    if st.button("Analyze Email", type="primary", icon=":material/search:", width="stretch"):
+    if st.button("Analyze Email", type="primary", icon=":material/search:"):
         if not email_input.strip():
             st.warning("Please paste some email text before analyzing.", icon=":material/warning:")
         else:
